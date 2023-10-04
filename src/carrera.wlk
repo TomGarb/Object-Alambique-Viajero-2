@@ -38,11 +38,16 @@ object centroDeInscripcion {
 
 object carrera{
 	
-	var puestosFinales=[]
+	var ganador
 	
 	method competir(){
-		centroDeInscripcion.inscriptos().map({autos => autos.viajar()})
-		puestosFinales.add(centroDeInscripcion.inscriptos().max({autos => autos.velocidad()}))
-		
+		centroDeInscripcion.inscriptos().forEach({inscriptos => inscriptos.viajar()})
+		ganador(centroDeInscripcion.inscriptos().max({autos => autos.velocidad()}))
 	}
+	
+	method ganador(vehiculo){
+		ganador=vehiculo
+	}
+	
+	method ganador()=ganador
 }

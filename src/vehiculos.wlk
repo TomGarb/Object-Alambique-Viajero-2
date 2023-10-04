@@ -2,7 +2,7 @@ import carrera.*
 
 object alambiqueVeloz {
 	
-	var velocidad
+	var property velocidad=50
 	var combustible = 100
 	const capacidadTanque = 100
 	
@@ -14,12 +14,6 @@ object alambiqueVeloz {
 	
 	method viajar(){
 		combustible -= 10
-	}
-	
-	method velocidad()=50
-	
-	method velocidad(nueva){
-		velocidad=nueva
 	}
 	
 	method puedeCompetir(ciudad){
@@ -84,14 +78,20 @@ object antiguallaBlindada{
 //por ahora queda asi despues ver que agregar
 object laTramposa{
 	
-	var velocidad
+	var velocidad=100
+	
+	const rivales =[]
 
 	method velocidad(){
-		velocidad+=(centroDeInscripcion.inscriptos().max({ vehiculo => vehiculo.velocidad()}))
-		velocidad+=100	
+		self.rivales()
+		velocidad+=(rivales.max({ vehiculo => vehiculo.velocidad()}))
 		return velocidad	
 	}
 	
+	method rivales(){
+		rivales.clear()
+		rivales.addAll(centroDeInscripcion.inscriptos().filter({vehiculo => vehiculo!=self}))
+	}
 	method puedeDesplazarse() = true
 	
 	method esRapido()=true

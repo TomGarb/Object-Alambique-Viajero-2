@@ -1,6 +1,16 @@
+import vehiculos.*
+import carrera.*
 
-test "testX" {
-
-	assert.that(true)
+test "la Tramposa gana la carrera en Paris" {
+	
+	
+	
+	centroDeInscripcion.inscribirVehiculo(alambiqueVeloz)
+	centroDeInscripcion.inscribirVehiculo(antiguallaBlindada)
+	centroDeInscripcion.inscribirVehiculo(laTramposa)
+	
+	carrera.competir()
+	
+	assert.equals(laTramposa,carrera.ganador())
 
 }
