@@ -1,6 +1,8 @@
-//agregar metodo puedeCompetir(ciudad)){
+import carrera.*
 
 object alambiqueVeloz {
+	
+	var velocidad
 	var combustible = 100
 	const capacidadTanque = 100
 	
@@ -14,6 +16,12 @@ object alambiqueVeloz {
 		combustible -= 10
 	}
 	
+	method velocidad()=50
+	
+	method velocidad(nueva){
+		velocidad=nueva
+	}
+	
 	method puedeCompetir(ciudad){
 		return ciudad.puedeViajarCon(self)
 	}
@@ -21,9 +29,17 @@ object alambiqueVeloz {
 }
 
 object espantoMovil{ 
+	
+	var velocidad
+	
 	var ruedasPinchadas = 0
 	
 	method esRapido() = false
+	
+	method velocidad()=100
+	method velocidad(nueva){
+		velocidad=nueva
+	}
 	
 	method puedeDesplazarse() = ruedasPinchadas < 4
 	
@@ -36,9 +52,9 @@ object espantoMovil{
 	}
 }
 
-//probado anda perfecto
+
 object antiguallaBlindada{
-	//agregue nombres aleatorios
+
 	var gangsters = ["alcapone","frank","luciano","vito","joe","carlo","tito"]
 	
 	method gangsters()= gangsters
@@ -55,7 +71,7 @@ object antiguallaBlindada{
 	method esRapido() = self.velocidad() > 50
 	
 	method viajar(){
-		self.bajarGangster()
+		return self.velocidad()
 	}
 	
 	method puedeCompetir(ciudad){
@@ -67,18 +83,30 @@ object antiguallaBlindada{
 
 //por ahora queda asi despues ver que agregar
 object laTramposa{
-	method esRapido() = true
+	
+	var velocidad
+
+	method velocidad(){
+		velocidad+=(centroDeInscripcion.inscriptos().max({ vehiculo => vehiculo.velocidad()}))
+		velocidad+=100	
+		return velocidad	
+	}
 	
 	method puedeDesplazarse() = true
 	
-	method viajar(){}
+	method esRapido()=true
+	
+	method viajar(){
+		
+	}
 	
 	method puedeCompetir(ciudad){
 		return ciudad.puedeViajarCon(self)
 	}
 	
-	//no entendi bien que hacer aca, no se si hace falta hacer este metodo
-	method perjudicarCorredor(corredor){}
+	method perjudicarCorredor(){
+		velocidad-=10
+	}
 }
 
 object naveDelProfe{
@@ -91,7 +119,7 @@ object naveDelProfe{
 		formaActual = formas.get(indice)		
 	}
 	
-	method esRapido() = formaActual.esRapido()
+	method velocidad() = formaActual.velocidad()
 	
 	method puedeDesplazarse() = formaActual.esRapido()
 	

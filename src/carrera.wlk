@@ -2,10 +2,10 @@ import vehiculos.*
 import lugares.*
 
 object centroDeInscripcion {
-	const inscriptos = []
+	const  property inscriptos = []
 	const rechazados = []
 	var listaTotal = []
-	var ciudad = paris
+	var  ciudad = paris
 	
 	method inscribirVehiculo(vehiculo){
 		if(vehiculo.puedeCompetir(ciudad)){
@@ -34,4 +34,15 @@ object centroDeInscripcion {
 		
 	}
 	
+}
+
+object carrera{
+	
+	var puestosFinales=[]
+	
+	method competir(){
+		centroDeInscripcion.inscriptos().map({autos => autos.viajar()})
+		puestosFinales.add(centroDeInscripcion.inscriptos().max({autos => autos.velocidad()}))
+		
+	}
 }
