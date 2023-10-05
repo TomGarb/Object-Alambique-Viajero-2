@@ -37,17 +37,11 @@ object centroDeInscripcion {
 }
 
 object carrera{
-	
 	var ganador
-	
 	method competir(){
 		centroDeInscripcion.inscriptos().forEach({inscriptos => inscriptos.viajar()})
-		ganador(centroDeInscripcion.inscriptos().max({autos => autos.velocidad()}))
+		ganador = centroDeInscripcion.inscriptos().max({autos => autos.velocidad()})
 	}
+	method ganador() = ganador
 	
-	method ganador(vehiculo){
-		ganador=vehiculo
-	}
-	
-	method ganador()=ganador
 }

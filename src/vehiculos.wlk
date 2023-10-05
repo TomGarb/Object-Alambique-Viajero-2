@@ -24,16 +24,11 @@ object alambiqueVeloz {
 
 object espantoMovil{ 
 	
-	var velocidad
+	var property velocidad=100
 	
 	var ruedasPinchadas = 0
 	
 	method esRapido() = false
-	
-	method velocidad()=100
-	method velocidad(nueva){
-		velocidad=nueva
-	}
 	
 	method puedeDesplazarse() = ruedasPinchadas < 4
 	
@@ -65,33 +60,29 @@ object antiguallaBlindada{
 	method esRapido() = self.velocidad() > 50
 	
 	method viajar(){
-		return self.velocidad()
+		//no especifica que hacer, inventamos
+		self.bajarGangster()
 	}
 	
 	method puedeCompetir(ciudad){
 		return ciudad.puedeViajarCon(self)
 	}
 	
-	method puedeDesplazarse() = true
+	method puedeDesplazarse() = false
 }
 
-//por ahora queda asi despues ver que agregar
 object laTramposa{
-	
-	var velocidad=100
-	
+	var velocidad
+		
 	const rivales =[]
 
 	method velocidad(){
-		self.rivales()
-		velocidad+=(rivales.max({ vehiculo => vehiculo.velocidad()}))
-		return velocidad	
-	}
-	
-	method rivales(){
 		rivales.clear()
 		rivales.addAll(centroDeInscripcion.inscriptos().filter({vehiculo => vehiculo!=self}))
+		velocidad = (rivales.max({ vehiculo => vehiculo.velocidad()})).velocidad() +10
+		return velocidad 
 	}
+	
 	method puedeDesplazarse() = true
 	
 	method esRapido()=true
@@ -114,16 +105,20 @@ object naveDelProfe{
 	
 	var formaActual = alambiqueVeloz
 	
-	//le pasa por parametro el numero del vehiculo al que se quiere transformar (se podria cambiar fijarse)	
+	//le pasa por parametro el numero del vehiculo al que se quiere transformar	
 	method cambiarDeForma(indice){
-		formaActual = formas.get(indice)		
+		if(!centroDeInscripcion.inscriptos().contains(self)){
+			formaActual = formas.get(indice)
+		}		
 	}
 	
 	method velocidad() = formaActual.velocidad()
 	
 	method puedeDesplazarse() = formaActual.esRapido()
 	
-	method viajar() = formaActual.viajar()
+	method viajar() {
+		self.cambiarDeForma(2)	
+	}
 	
 	method puedeCompetir(ciudad){
 		return ciudad.puedeViajarCon(formaActual)
