@@ -5,19 +5,19 @@ import lugares.*
 describe "carrera en Paris"{
 	test "inscribo a alambiqueVeloz con tanque lleno" {
 		centroDeInscripcion.inscribirVehiculo(alambiqueVeloz)
-		assert.equals(true,centroDeInscripcion.inscriptos().contains(alambiqueVeloz))
+		assert.that(centroDeInscripcion.inscriptos().contains(alambiqueVeloz))
 	}
 	test "inscribo a espantoMovil" {
 		centroDeInscripcion.inscribirVehiculo(espantoMovil)
-		assert.equals(true,centroDeInscripcion.inscriptos().contains(espantoMovil))
+		assert.that(centroDeInscripcion.inscriptos().contains(espantoMovil))
 	}
 	test "rechazo a antiguallaBlindada" {
 		centroDeInscripcion.inscribirVehiculo(antiguallaBlindada)
-		assert.equals(false,centroDeInscripcion.inscriptos().contains(antiguallaBlindada))
+		assert.notThat(centroDeInscripcion.inscriptos().contains(antiguallaBlindada))
 	}
 	test "inscribo a laTramposa" {
 		centroDeInscripcion.inscribirVehiculo(laTramposa)
-		assert.equals(true,centroDeInscripcion.inscriptos().contains(laTramposa))
+		assert.that(centroDeInscripcion.inscriptos().contains(laTramposa))
 	}
 	test "la Tramposa gana la carrera en Paris" {
 		centroDeInscripcion.inscribirVehiculo(alambiqueVeloz)
@@ -32,22 +32,22 @@ describe "Carrera en Buenos Aires"{
 	test "espantomovil debe estar rechazado" {
 		centroDeInscripcion.inscribirVehiculo(espantoMovil)
 		centroDeInscripcion.replanificarCarrera(buenosAires)
-		assert.equals(false,centroDeInscripcion.inscriptos().contains(espantoMovil))
+		assert.notThat(centroDeInscripcion.inscriptos().contains(espantoMovil))
 	}
 	test "alambiqueVeloz debe estar inscripto" {
 		centroDeInscripcion.inscribirVehiculo(alambiqueVeloz)
 		centroDeInscripcion.replanificarCarrera(buenosAires)
-		assert.equals(true,centroDeInscripcion.inscriptos().contains(alambiqueVeloz))
+		assert.that(centroDeInscripcion.inscriptos().contains(alambiqueVeloz))
 	}
 	test "laTramposa debe estar inscripto" {
 		centroDeInscripcion.inscribirVehiculo(laTramposa)
 		centroDeInscripcion.replanificarCarrera(buenosAires)
-		assert.equals(true,centroDeInscripcion.inscriptos().contains(laTramposa))
+		assert.that(centroDeInscripcion.inscriptos().contains(laTramposa))
 	}
 	test "antiguallaBlindada debe estar rechazado" {
 		centroDeInscripcion.inscribirVehiculo(antiguallaBlindada)
 		centroDeInscripcion.replanificarCarrera(buenosAires)
-		assert.equals(false,centroDeInscripcion.inscriptos().contains(antiguallaBlindada))
+		assert.notThat(centroDeInscripcion.inscriptos().contains(antiguallaBlindada))
 	}
 	test "la Tramposa gana la carrera en Buenos Aires" {
 		centroDeInscripcion.inscribirVehiculo(alambiqueVeloz)
